@@ -22,5 +22,5 @@ if (someNode.nodeType === 1) {   // someNode == Node.ELEMENT_NODE  在IE中无�
   alert('Node is an element.')
 }
 ```
-**并不是所有节点都受到web浏览器的支持**。
+***并不是所有节点都受到web浏览器的支持***。
 + **nodeName**和**nodeType**属性
