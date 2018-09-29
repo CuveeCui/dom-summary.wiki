@@ -1,4 +1,3 @@
-Welcome to the dom-summary wiki!
 **1998年10月DOM1级规范成为W3C推荐的标准，为基本的文档结构及查询提供了接口。**
 *IE中所有DOM对象都是以COM对象的形式实现的。这意味着IE中的DOM对象与原生JavaScript对象行为或活动特点并不一致。*
 
@@ -19,7 +18,9 @@ Welcome to the dom-summary wiki!
 - `Node.NOTATION_NODE(12)`
 通过`nodeType`能够确定节点的类型，为了兼容IE浏览器，需要
 ```
-if (someNode.nodeType === 1) {
+if (someNode.nodeType === 1) {   // someNode == Node.ELEMENT_NODE  在IE中无效
   alert('Node is an element.')
 }
 ```
+**并不是所有节点都受到web浏览器的支持**。
++ **nodeName**和**nodeType**属性
