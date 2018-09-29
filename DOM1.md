@@ -24,3 +24,25 @@ if (someNode.nodeType === 1) {   // someNode == Node.ELEMENT_NODE  在IE中无�
 ```
 ***并不是所有节点都受到web浏览器的支持***。
 + **nodeName**和**nodeType**属性
+这两个属性完全取决于节点的类型。
+```
+**if (someNode.nodeType == 1) {**
+  value = someNode.nodeName;
+}
+```
+对于元素节点，nodeName中保存的始终都是元素的标签名，而nodeValue的值始终是null。
++ **节点关系**
+文档中的节点关系就是一个家族谱。
+ - `childNodes`: 保存着一个`NodeList`伪数组对象。是基于DOM结构动态执行查询的结果，DOM结构的变化能够自动反映在`NodeList`对象中。
+```
+Array.prototype.slice.call(someNode.childNodes, 0); // 在IE8及以下是无效的，因为是用COM对象实现的，不能使用JavaScript，只能遍历
+```
+ - `parentNode`: 指向文档属性的父节点。
+ - `previousSibling`和`nextSibling`: 分别访问同一列表中的兄弟节点。如果没有就返回null
+ - `ownerDocument`: 指向整个文档的文档节点。表示任何节点都属于它所在的文档，任何两个节点都不能同时存在于两个或更多个文档中。
++ **操作节点**
+ - `appendChild`:
+ - `insertBefore`:
+ - `replaceChild`:
+ - `removeChild`:
+ - `cloneChild`:
